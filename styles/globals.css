@@ -1,5 +1,8 @@
 :root {
-  --font: 'Work Sans', sans-serif;
+  /* Everything except the header logo (--font__logo) and code/labels, which
+     set their own monospace stack. */
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --font__logo: 'Work Sans', sans-serif;
   --color__primary: hsla(200, 100%, 3%, 1);
   --color__primary--main: hsla(200, 20%, 20%, 1);
   --color__code: hsla(200, 0%, 20%, 1);
@@ -11,6 +14,9 @@
   --border: dotted 1px white;
   --border__body: dotted 0.2ch hsla(200, 10%, 50%, 1);
   --border__radius: 0.25rem;
+  /* Max width for running text: headlines, paragraphs, post bodies. Wide
+     things (card grids) ignore it and use the full main width. */
+  --measure: 46rem;
   --gradient__galaxy: linear-gradient(135deg, #2dd4bf, #38bdf8, #818cf8, #c084fc);
   /* First stop of the galaxy gradient, pulled out as a solid for chips/pills. */
   --color__accent: #2dd4bf;
@@ -22,7 +28,15 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: 'Work sans', serif;
+  font-family: var(--font);
+}
+
+/* Form controls don't inherit font by default. */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 html {
@@ -80,7 +94,9 @@ a:hover {
 h1 {
   font-size: 1.875rem;
   line-height: 1.1;
-  font-weight: 800;
+  /* Plus Jakarta Sans loads at 500/600/700 (pages/_document.js); any other
+     weight needs adding there first. */
+  font-weight: 600;
 
 }
 
@@ -125,6 +141,7 @@ h4 {
 
 
 p {
+  max-width: var(--measure);
   font-size: 1rem;
   line-height: 1.75rem;
   font-weight: 300;

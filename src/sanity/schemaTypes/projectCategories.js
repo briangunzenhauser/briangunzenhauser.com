@@ -29,3 +29,17 @@ export const categoryTitle = (value) => find(value)?.title || value
 // Undefined for unknown values so the pill falls back to its CSS default
 // rather than rendering an empty custom property.
 export const categoryColor = (value) => find(value)?.color
+
+// Practice: the top-level split shown on cards and project pages — Learning &
+// Development vs. web builds. A project can be both. Kept separate from the
+// finer-grained PROJECT_CATEGORIES above (currently hidden on the site).
+// Colors reuse the Facilitation amber and the brand teal.
+export const PRACTICES = [
+  {title: 'L&D', value: 'ld', color: '#fbbf24'},
+  {title: 'Web', value: 'web', color: '#2dd4bf'},
+]
+
+export const PRACTICE_OPTIONS = PRACTICES.map(({title, value}) => ({title, value}))
+
+export const practiceTitle = (value) => PRACTICES.find((p) => p.value === value)?.title || value
+export const practiceColor = (value) => PRACTICES.find((p) => p.value === value)?.color

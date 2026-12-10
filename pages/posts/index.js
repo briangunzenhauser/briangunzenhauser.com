@@ -30,9 +30,6 @@ export default function Posts({ page, allPostsData, siteTitle }) {
         </h1>
 
         <div className={postListStyles.postList}>
-          <h2 className={postListStyles.eyebrow}>
-            <span aria-hidden="true">// </span>All posts
-          </h2>
           {allPostsData[0] && <PostCard post={allPostsData[0]} featured frameless priority />}
           <div className={cardStyles.grid}>
             {allPostsData.slice(1).map((post) => (

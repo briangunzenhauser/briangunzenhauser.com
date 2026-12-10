@@ -1,0 +1,110 @@
+/* Single project page: logo beside name / Details / Credits, then the
+   screenshot full width underneath. */
+
+.top {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+@media screen and (min-width: 768px) {
+    .top {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+        align-items: start;
+    }
+}
+
+.info {
+    max-width: var(--measure);
+}
+
+/* Above the name, as the same dark chip used on the cards, so it doesn't read
+   as another section label like Details / Credits. `.info` raises specificity
+   over the card's base .practice rule. */
+.info .practice {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.625rem;
+    background: hsla(200, 100%, 3%, 0.82);
+}
+
+.name {
+    margin: 0 0 0.25rem;
+    text-wrap: balance;
+}
+
+.client {
+    margin: 0;
+    color: var(--color__p);
+    opacity: 0.75;
+}
+
+.section {
+    margin-top: 2rem;
+}
+
+/* Section labels: small caps in neutral grey, so the name stays the only
+   large heading and color is reserved for the practice chip. */
+.label {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsla(200, 5%, 65%, 1);
+}
+
+.details p:last-child {
+    margin-bottom: 0;
+}
+
+.credits {
+    margin: 0;
+    /* One grid for all credits: the role column is as wide as the longest role,
+       so names sit close to it and still line up row to row. */
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Each role/name pair is wrapped in a div for React keys; let its dt and dd
+   join the parent grid directly. */
+.credit {
+    display: contents;
+}
+
+.credit dt {
+    color: hsla(200, 5%, 65%, 1);
+}
+
+.credit dd {
+    margin: 0;
+    color: var(--color__text);
+}
+
+.visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 2rem;
+    font-size: 1rem;
+}
+
+/* 16:10, full width of main. */
+.screenshot {
+    margin: 0;
+}
+
+.screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border__radius);
+    box-shadow: 0 24px 48px -24px hsla(200, 100%, 2%, 0.8);
+}

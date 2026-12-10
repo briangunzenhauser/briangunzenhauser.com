@@ -23,6 +23,11 @@
     margin-bottom: 2.5rem;
 }
 
+/* Running text keeps a readable width; the "More posts" grid below stays wide. */
+.body {
+    max-width: var(--measure);
+}
+
 .hero h1 {
     margin: 0 0 0.75rem;
     font-size: 2.25rem;

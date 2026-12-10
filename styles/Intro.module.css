@@ -1,8 +1,16 @@
 .introHeading {
+    max-width: var(--measure);
+    /* Evens out line lengths so short words like "I" don't strand at a line end. */
+    text-wrap: balance;
     color: #ddd;
     margin-bottom: 2rem;
 }
 
 .introHeading>span {
     color: #aaa;
+}
+/* Home: the follow-on in the brand teal (first stop of the logo gradient)
+   instead of grey. A solid color, so it doesn't compete with the logo. */
+.introHeading>.accent {
+    color: var(--color__accent);
 }

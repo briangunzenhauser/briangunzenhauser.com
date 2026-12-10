@@ -32,12 +32,38 @@ export const pageQuery = `*[_type == "page" && slug.current == $slug][0] {
   body
 }`
 
-export const projectsQuery = `*[_type == "project"] | order(coalesce(displayOrder, 9999) asc, coalesce(engagement, client->name) asc) {
+// Projects with Show on site turned off are left out of every query below, so
+// they drop from the grids, their pages 404, and the sitemap skips them. A
+// project with the field unset counts as shown.
+export const projectsQuery = `*[_type == "project" && showOnSite != false] | order(coalesce(displayOrder, 9999) asc, coalesce(engagement, client->name) asc) {
   _id,
   engagement,
   description,
   categories,
   projectUrl,
+  coverImage,
+  coverStyle,
+  logoBackground,
+  practice,
+  "slug": slug.current,
+  "client": client->name
+}`
+
+export const projectSlugsQuery = `*[_type == "project" && showOnSite != false && defined(slug.current)].slug.current`
+
+export const projectBySlugQuery = `*[_type == "project" && showOnSite != false && slug.current == $slug][0] {
+  _id,
+  engagement,
+  description,
+  categories,
+  projectUrl,
+  coverImage,
+  coverStyle,
+  logoBackground,
+  practice,
+  credits,
+  screenshot,
+  "slug": slug.current,
   "client": client->name
 }`
 

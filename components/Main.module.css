@@ -3,14 +3,12 @@
     border-top: var(--border__body);
     border-bottom: var(--border__body);
     background: var(--color__primary--main);
-    display: grid;
-    justify-content: center;
-    grid-template-rows: auto;
-    grid-template-columns: 100 %;
 }
 
+/* Main fills the 1200px frame; grids and cards use all of it. Running text is
+   held to --measure instead (see globals.css), so lines stay readable. */
 @media screen and (min-width: 768px) {
     .siteMain {
-        grid-template-columns: 80%;
+        padding: 2.5rem;
     }
 }

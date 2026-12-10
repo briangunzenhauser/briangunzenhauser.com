@@ -1,0 +1,12 @@
+.workIntro {
+    margin-bottom: 2.5rem;
+    max-width: 65ch;
+}
+
+/* Project cards are styled in ProjectCard.module.css. */
+
+.workOutro {
+    margin-top: 3rem;
+    font-size: 1rem;
+    color: var(--color__p);
+}

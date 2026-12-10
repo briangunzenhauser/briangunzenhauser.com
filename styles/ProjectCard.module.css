@@ -1,0 +1,202 @@
+/* Project cards ride on PostCard's .grid / .card / .body for the frame, and add
+   only what differs. */
+
+.grid {
+    list-style: none;
+}
+
+.item {
+    list-style: none;
+    display: flex;
+}
+
+/* No frame: no border, background or padding — the cover is the card. */
+.card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    color: var(--color__text);
+}
+
+.card:hover,
+.card:focus-visible {
+    text-decoration: none;
+}
+
+.card:focus-visible {
+    outline: none;
+}
+
+.card:focus-visible .cover {
+    outline: 2px solid var(--color__accent);
+    outline-offset: 3px;
+}
+
+/* Hover is carried by the cover alone: a small lift and glow. */
+a.card .cover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+a.card:hover .cover,
+a.card:focus-visible .cover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px -12px hsla(190, 80%, 50%, 0.35);
+}
+
+/* animated={false}: no lift, glow or transition. The cards stay links. */
+.still a.card .cover {
+    transition: none;
+}
+
+.still a.card:hover .cover,
+.still a.card:focus-visible .cover {
+    transform: none;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.card .cover {
+        transition: none;
+    }
+
+    a.card:hover .cover,
+    a.card:focus-visible .cover {
+        transform: none;
+    }
+}
+
+/* ---- Cover ------------------------------------------------------------ */
+
+.cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--border__radius);
+    background-color: var(--color__primary--main);
+    isolation: isolate;
+}
+
+.image {
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Logos: never cropped, padded in from the edges, on a plain panel. Extra top
+   padding keeps the logo clear of the pills. */
+.logo {
+    background: hsla(0, 0%, 96%, 1);
+}
+
+.logoDark {
+    background: hsla(200, 25%, 12%, 1);
+}
+
+.logo .image {
+    object-fit: contain;
+    padding: 22% 18% 16%;
+}
+
+/* The slight overlay behind the pills: dark in the top-left corner, fading out
+   so the rest of the image is untouched. Raise the first alpha for more.
+   Skipped on logo panels: they're flat color, so the pills' own dark backing is
+   enough, and the shading just reads as a smudge. */
+.cover:not(.logo)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse 90% 70% at 0% 0%,
+        hsla(200, 30%, 4%, 0.55),
+        hsla(200, 30%, 4%, 0) 70%
+    );
+    pointer-events: none;
+}
+
+/* ---- Pills ------------------------------------------------------------ */
+
+.pillList {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0;
+    margin: 0;
+}
+
+/* Same pill as before: category color on a 15% tint of itself. Over an image
+   that tint alone would vanish, so it's laid over a dark, blurred base that
+   reproduces the page background it was designed against. */
+.pill {
+    list-style: none;
+    font-size: 0.625rem;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.05rem 0.625rem;
+    border-radius: 999px;
+    color: var(--pill-color, var(--color__accent));
+    background:
+        linear-gradient(
+            color-mix(in srgb, var(--pill-color, var(--color__accent)) 15%, transparent),
+            color-mix(in srgb, var(--pill-color, var(--color__accent)) 15%, transparent)
+        ),
+        hsla(200, 100%, 3%, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* ---- Text ------------------------------------------------------------- */
+
+.body {
+    padding: 0.375rem 0.125rem 0;
+}
+
+.title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color__text);
+    transition: color 0.2s ease;
+}
+
+a.card:hover .title,
+a.card:focus-visible .title {
+    color: var(--color__postTitle);
+}
+
+/* Practice label under the name: L&D / Web. Overrides the global p max-width
+   and margins; color comes inline from PRACTICES. */
+.practice {
+    margin: 0.125rem 0 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.practiceSep {
+    color: hsla(200, 5%, 55%, 1);
+}
+
+/* On cards the label sits over the cover, top-right, on a dark chip so it
+   reads on light and dark logo panels alike (same backing as the pills). */
+.practiceBadge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    margin: 0;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.625rem;
+    background: hsla(200, 100%, 3%, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
