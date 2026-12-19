@@ -30,7 +30,8 @@ export default function Home({ page, projects, siteTitle }) {
           </h1>
 
           <div className={postListStyles.postList}>
-            <ProjectList projects={projects} animated={false} />
+            <h2 className={postListStyles.eyebrow}>{'// Selected work'}</h2>
+            <ProjectList projects={projects} headingLevel={3} animated={false} />
           </div>
         </div>
       </Layout>
